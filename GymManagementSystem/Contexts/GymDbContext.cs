@@ -12,17 +12,19 @@ namespace GymManagementSystem.Contexts
            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server = .;Database = GymManagementSystem ; Trusted_Connection=True; TrustServerCertificate=true;");
+            
         }
 
 
+        #region DbSet
         public DbSet<Member> Members { get; set; }
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Session> Sessions { get; set; }
         public DbSet<Plan> Plans { get; set; }
-        public DbSet<MemberShip> MemberShips { get; set; }
+        public DbSet<MemberShip> MemberShips { get; set; } 
+        #endregion
 
 
 
